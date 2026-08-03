@@ -1,0 +1,41 @@
+### 0. Danh sách thuốc
+GET http://localhost:8080/api/medicines
+
+### Bài 1 - Lần đầu có SQL, lần hai không có SQL
+GET http://localhost:8080/api/medicines/1
+
+### Gọi lại ngay để kiểm tra CACHE HIT
+GET http://localhost:8080/api/medicines/1
+
+### Bài 2 - Update giá và xóa cache medicines::1
+PUT http://localhost:8080/api/medicines/1
+Content-Type: application/json
+
+{
+  "name": "Panadol Extra",
+  "price": 32000,
+  "stock": 1
+}
+
+### Bài 3 - Nhập hàng và publish JSON lên channel pharmacy-alerts
+POST http://localhost:8080/api/medicines/1/import
+Content-Type: application/json
+
+{
+  "quantity": 100
+}
+
+### Chuẩn bị bài 4: đặt kho về đúng 1 sản phẩm
+POST http://localhost:8080/api/medicines/1/stock/reset?stock=1
+
+### Bài 4 - Chạy hai nhân viên cùng lúc
+POST http://localhost:8080/api/medicines/1/sell/demo-concurrent?quantity=1
+
+### Bán thủ công một nhân viên
+POST http://localhost:8080/api/medicines/1/sell
+Content-Type: application/json
+
+{
+  "employee": "Nhân viên A",
+  "quantity": 1
+}

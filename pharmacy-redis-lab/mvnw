@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+MAVEN_VERSION=3.9.16
+MAVEN_HOME="$BASE_DIR/.mvn/apache-maven-$MAVEN_VERSION"
+ARCHIVE="$BASE_DIR/.mvn/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+URL="https://dlcdn.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+
+if [ ! -x "$MAVEN_HOME/bin/mvn" ]; then
+  mkdir -p "$BASE_DIR/.mvn"
+  echo "Dang tai Apache Maven $MAVEN_VERSION..."
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL "$URL" -o "$ARCHIVE"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "$ARCHIVE" "$URL"
+  else
+    echo "Can cai curl hoac wget de tu dong tai Maven." >&2
+    exit 1
+  fi
+  tar -xzf "$ARCHIVE" -C "$BASE_DIR/.mvn"
+  rm -f "$ARCHIVE"
+fi
+
+exec "$MAVEN_HOME/bin/mvn" "$@"

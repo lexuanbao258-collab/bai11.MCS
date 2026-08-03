@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "Pharmacy Redis Lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"}
+  ],
+  "item": [
+    {
+      "name": "1. Get medicine - first call",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/medicines/1"}
+    },
+    {
+      "name": "2. Get medicine - cache hit",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/medicines/1"}
+    },
+    {
+      "name": "3. Update medicine - cache evict",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Panadol Extra\",\n  \"price\": 32000,\n  \"stock\": 1\n}"},
+        "url": "{{baseUrl}}/api/medicines/1"
+      }
+    },
+    {
+      "name": "4. Import stock - PubSub",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"quantity\": 100\n}"},
+        "url": "{{baseUrl}}/api/medicines/1/import"
+      }
+    },
+    {
+      "name": "5. Reset stock to 1",
+      "request": {"method": "POST", "url": "{{baseUrl}}/api/medicines/1/stock/reset?stock=1"}
+    },
+    {
+      "name": "6. Concurrent sell demo",
+      "request": {"method": "POST", "url": "{{baseUrl}}/api/medicines/1/sell/demo-concurrent?quantity=1"}
+    }
+  ]
+}
